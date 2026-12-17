@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #6b1d0c 0%, #2b0b05 45%, #0c0403 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: #f5b800;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Main Dark Outer Card */
+form {
+  background-color: #140f0e;
+  border: 1px solid #3a231e;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 1380px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Flex container for Table + Design Notes */
+.main-layout {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.table-section {
+  flex: 2.3;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #211412;
+  border: 1px solid #4a2c26;
+}
+
+/* Table Main Header (Row 1) */
+tr:first-child th {
+  background-color: #e53915;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  border: 1px solid #4a2c26;
+}
+
+/* Sub-header "Input Parameters" (Row 2) */
+tr:nth-child(2) th {
+  background-color: #2c2208;
+  color: #f5b800;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 14px;
+  text-align: left;
+  border: 1px solid #4a2c26;
+}
+
+td {
+  padding: 12px 14px;
+  border: 1px solid #4a2c26;
+  font-size: 14px;
+  text-align: center;
+  vertical-align: middle;
+  color: #ffffff;
+}
+
+/* Column 2: Technical Details of Pumps (Yellow Text) */
+td:nth-child(2) {
+  color: #f5b800;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* Input Boxes */
+input[type="number"] {
+  width: 100%;
+  max-width: 130px;
+  padding: 8px 10px;
+  background-color: #231b19;
+  border: 1.5px solid #c84b18;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: #f5b800;
+  box-shadow: 0 0 6px rgba(245, 184, 0, 0.45);
+}
+
+/* Row 4 Total Flow Input Box (Grey Highlight) */
+input[name="total_flow"] {
+  background-color: #595959;
+  border: 1.5px solid #c84b18;
+  color: #ffffff;
+}
+
+/* Right-Side Design Notes Box */
+.design-notes {
+  flex: 1;
+  background-color: #1c1512;
+  border: 1px solid #594318;
+  border-radius: 12px;
+  padding: 24px 22px;
+}
+
+.design-notes h2 {
+  color: #f5b800;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.design-notes .note-block {
+  margin-bottom: 20px;
+}
+
+.design-notes h3 {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.design-notes p {
+  color: #f5b800;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Bottom Buttons Container */
+.button-  container {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+button {
+  background-color: #e53915;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #ff4721;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 960px) {
+  .main-layout {
+    flex-direction: column;
+  }
+}

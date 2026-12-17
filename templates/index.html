@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selection of Diameter of Piping</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='exp1.css') }}" />
+  <style>
+    .flow-vel-box {
+      width: 100%;
+      max-width: 170px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1.5px solid #ff7b29;
+      background: #240407;
+      color: #fff8f2;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .flow-vel-box:focus {
+      border-color: #ffb347;
+      box-shadow: 0 0 0 3px rgba(255, 123, 41, 0.3);
+    }
+    .flow-vel-box[readonly] {
+      cursor: not-allowed;
+    }
+    .processing-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #5c1018;
+      border: 2px solid #ff9e44;
+      color: #ffbe6b;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+    .processing-banner.active {
+      display: block;
+    }
+    .result-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 2px solid #ff7b29;
+    }
+    .result-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .result-header-bar h2 {
+      color: #ff9e44;
+      font-size: 20px;
+    }
+    .section-label {
+      color: #ffd6b8;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 14px 0 8px 0;
+      text-transform: uppercase;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .summary-card {
+      background: #42090f;
+      border: 1px solid #c83228;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .summary-card.input-card {
+      background: #360c12;
+      border-color: #ff7b29;
+    }
+    .summary-card span {
+      display: block;
+      font-size: 12px;
+      color: #ffd6b8;
+    }
+    .summary-card strong {
+      font-size: 16px;
+      color: #ff9e44;
+    }
+    .bottom-download-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #8f1d24;
+    }
+    .btn-download-excel {
+      display: inline-block;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #1b7a3d, #115228);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid #6ee7b7;
+      box-shadow: 0 4px 12px rgba(27, 122, 61, 0.45);
+    }
+    .btn-download-pdf {
+      display: inline-block;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #ff7b29, #d93800);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid #ffd166;
+      box-shadow: 0 4px 12px rgba(255, 123, 41, 0.45);
+    }
+    .btn-download-excel:hover,
+    .btn-download-pdf:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SELECTION OF DIAMETER OF PIPING</h1>
+    <p class="subtitle">Click Auto Fill to enter values, then click Calculate to save in Excel and download</p>
+
+    <form id="pipe-form" method="POST" action="/">
+      <table class="form-table">
+        <thead>
+          <tr>
+            <th>Sl. No</th>
+            <th>Technical Details of Pumps</th>
+            <th>Unit</th>
+            <th>Flow / Velocity</th>
+            <th>Total Number of Pumps</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Electrical Motor Driven Pump</td>
+            <td>m³/hr</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="motor_flow" value="{{ values.get('motor_flow', '') }}" required /></td>
+            <td><input type="number" step="any" class="flow-vel-box" name="motor_qty" value="{{ values.get('motor_qty', '') }}" required /></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Diesel Engine Driven Pump</td>
+            <td>m³/hr</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="diesel_flow" value="{{ values.get('diesel_flow', '') }}" required /></td>
+            <td><input type="number" step="any" class="flow-vel-box" name="diesel_qty" value="{{ values.get('diesel_qty', '') }}" required /></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Electrical Motor Driven Jockey Pump</td>
+            <td>m³/hr</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="jockey_flow" value="{{ values.get('jockey_flow', '') }}" required /></td>
+            <td><input type="number" step="any" class="flow-vel-box" name="jockey_qty" value="{{ values.get('jockey_qty', '') }}" required /></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Total number of pumps in operation</td>
+            <td>m³/hr</td>
+            <td>
+              <input
+                type="text"
+                id="total-flow-box"
+                class="flow-vel-box"
+                name="total_flow_display"
+                value="{{ results.total_flow_box if results else '' }}"
+                readonly
+              />
+            </td>
+            <td>Electrical &amp; Diesel Engine Driven Pump</td>
+            <td>Total Operating Pumps</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Suction Pipe Size Velocity</td>
+            <td>m/s</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="suction_vel" value="{{ values.get('suction_vel', '') }}" required /></td>
+            <td>-</td>
+            <td>As per relevant standard</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Delivery Pipe Size Velocity</td>
+            <td>m/s</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="delivery_vel" value="{{ values.get('delivery_vel', '') }}" required /></td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>External Hydrant Main Pipe Size Velocity</td>
+            <td>m/s</td>
+            <td><input type="number" step="any" class="flow-vel-box" name="hydrant_vel" value="{{ values.get('hydrant_vel', '') }}" required /></td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <button type="button" id="autofill-btn">Auto Fill</button>
+        <button type="submit" id="calculate-btn">Calculate</button>
+        <button type="button" id="reset-btn">Reset</button>
+      </div>
+
+      <div id="processing-banner" class="processing-banner" role="status" aria-live="polite">
+        Processing please wait...
+      </div>
+    </form>
+
+    {% if calculated and results %}
+    <div id="result-section" class="result-section">
+      <div class="result-header-bar">
+        <h2>STORED IN EXCEL ({{ sheet_name }})</h2>
+      </div>
+
+      <div class="section-label">1. Entered Input Values (Saved in Excel F8:G14)</div>
+      <div class="summary-grid">
+        <div class="summary-card input-card">
+          <span>Electrical Motor Pump (F8 / G8)</span>
+          <strong>{{ values.motor_flow }} m³/hr | Qty: {{ values.motor_qty }}</strong>
+        </div>
+        <div class="summary-card input-card">
+          <span>Diesel Engine Pump (F9 / G9)</span>
+          <strong>{{ values.diesel_flow }} m³/hr | Qty: {{ values.diesel_qty }}</strong>
+        </div>
+        <div class="summary-card input-card">
+          <span>Jockey Pump (F10 / G10)</span>
+          <strong>{{ values.jockey_flow }} m³/hr | Qty: {{ values.jockey_qty }}</strong>
+        </div>
+        <div class="summary-card input-card">
+          <span>Suction Velocity (F12)</span>
+          <strong>{{ values.suction_vel }} m/s</strong>
+        </div>
+        <div class="summary-card input-card">
+          <span>Delivery Velocity (F13)</span>
+          <strong>{{ values.delivery_vel }} m/s</strong>
+        </div>
+        <div class="summary-card input-card">
+          <span>Hydrant Main Velocity (F14)</span>
+          <strong>{{ values.hydrant_vel }} m/s</strong>
+        </div>
+      </div>
+
+      <div class="section-label">2. Calculated Output Results (Excel Formulas F11, F18:F27)</div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>Total Operating Flow (F11)</span>
+          <strong>{{ results.total_flow }} m³/hr</strong>
+        </div>
+        <div class="summary-card">
+          <span>Common Suction Pipe (F18)</span>
+          <strong>{{ results.suction_common }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Motor Pump Suction (F19)</span>
+          <strong>{{ results.suction_motor }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Diesel Pump Suction (F20)</span>
+          <strong>{{ results.suction_diesel }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Jockey Pump Suction (F21)</span>
+          <strong>{{ results.suction_jockey }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Common Delivery Pipe (F24)</span>
+          <strong>{{ results.delivery_common }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Motor Pump Delivery (F25)</span>
+          <strong>{{ results.delivery_motor }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Diesel Pump Delivery (F26)</span>
+          <strong>{{ results.delivery_diesel }} mm</strong>
+        </div>
+        <div class="summary-card">
+          <span>Jockey Pump Delivery (F27)</span>
+          <strong>{{ results.delivery_jockey }} mm</strong>
+        </div>
+      </div>
+
+      <div class="bottom-download-bar">
+        <a class="btn-download-excel" href="/download-excel">Download Excel (.xlsx)</a>
+        <a class="btn-download-pdf" href="/download-pdf">Download Excel as PDF</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <script src="{{ url_for('static', filename='exp1.js') }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("pipe-form");
+      const banner = document.getElementById("processing-banner");
+      const calcBtn = document.getElementById("calculate-btn");
+
+      if (form && banner) {
+        form.addEventListener("submit", () => {
+          document.title = "Processing please wait...";
+          banner.classList.add("active");
+          if (calcBtn) {
+            calcBtn.disabled = true;
+            calcBtn.textContent = "Processing please wait...";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
